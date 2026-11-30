@@ -688,6 +688,7 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 }
 .mlogo.mbadge,.pbanner.pbadge{object-fit:contain;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
 .hchips .bdg{object-fit:contain;border-radius:0}
+.hero .rv{opacity:1!important;transform:none!important;transition:none!important}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -759,7 +760,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
         <span>Nível médio</span>
         <span><img src="img/avatar-ismael.webp" alt="" width="22" height="22" fetchpriority="low" decoding="async">@profismaelsouto</span>
       </div>
-      <img class="mlogo mbadge rv" src="img/logo-gm-sg.webp" srcset="img/logo-gm-sg-160.webp 160w, img/logo-gm-sg.webp 320w" sizes="120px" alt="Brasão da Guarda Municipal de São Gonçalo" width="320" height="320" decoding="async">
+      <img class="mlogo mbadge rv" src="img/logo-gm-sg.webp" srcset="img/logo-gm-sg-120.webp 120w, img/logo-gm-sg.webp 240w" sizes="(max-width:600px) 92px, 84px" alt="Brasão da Guarda Municipal de São Gonçalo" width="320" height="320" decoding="async">
       <h1 class="rv d1">Seja aprovado na <span class="g">Guarda Municipal de São Gonçalo</span> estudando apenas 2 horas por dia</h1>
       <p class="sub">Mesmo começando do zero. Salário de <b>R$ 5.124,76 + benefícios</b> e <b>porte de arma</b> após formado. Plano de estudos individualizado e <b>encontros ao vivo pelo Google Meet</b> com o curso que mais aprova Guardas no RJ.</p>
       <div class="cta-row">
@@ -1077,7 +1078,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
     </div>
 
     <div class="price rv d1" id="preco">
-      <img class="pbanner pbadge" src="img/logo-gm-sg-160.webp" alt="Brasão da Guarda Municipal de São Gonçalo" width="160" height="160" loading="lazy" decoding="async">
+      <img class="pbanner pbadge" src="img/logo-gm-sg-120.webp" alt="Brasão da Guarda Municipal de São Gonçalo" width="120" height="120" loading="lazy" decoding="async">
       <div class="pbrand"><svg><use href="#badge"/></svg>Instituto Souto</div>
       <span class="pblack"><i></i>OFERTA POR TEMPO LIMITADO<i></i></span>
       <span class="ptag">PROMOÇÃO · ACESSO COMPLETO</span>
@@ -1348,11 +1349,11 @@ const DEPOIMENTOS=[
   {n:4,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback-3.mp4",p:"img/depo/143244.webp"}
 ];
 (()=>{ const box=$("#depos");
-  box.innerHTML=DEPOIMENTOS.map((d,i)=>`<figure class="depo" data-n="${d.n}" tabindex="0" role="button" aria-label="Ouvir depoimento: ${d.t} ${d.c}">
+  box.innerHTML=DEPOIMENTOS.map((d,i)=>`<div class="depo" data-n="${d.n}" tabindex="0" role="button" aria-label="Ouvir depoimento: ${d.t} ${d.c}">
     <video playsinline preload="none" data-poster="${d.p}" data-src="${d.v}"></video>
     <span class="rec">REC · CAM ${String(i+1).padStart(2,"0")}</span>
     <span class="play"></span>
-    <figcaption class="cap">${d.idib?'<span class="idib">BANCA IDIB</span>':""}<b>${d.t}</b><small>${d.c}</small><br><span class="ouvir">🔊 Toque para ouvir</span></figcaption></figure>`).join("");
+    <div class="cap">${d.idib?'<span class="idib">BANCA IDIB</span>':""}<b>${d.t}</b><small>${d.c}</small><br><span class="ouvir">🔊 Toque para ouvir</span></div></div>`).join("");
   const vids=[...box.querySelectorAll("video")];
   /* capa so carrega quando o card chega perto da tela */
   const po=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.poster=e.target.dataset.poster; po.unobserve(e.target);} }),{rootMargin:"200px"});

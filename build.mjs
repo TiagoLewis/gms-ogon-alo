@@ -12,7 +12,7 @@ const WX = "https://institutosouto.com.br/wp-content/webp-express/webp-images/up
 const IMGS = [
   [UP + "2026/07/ChatGPT-Image-Jul-24-2026-09_39_30-AM.png", "img/hero-desktop.webp", 1960, { q: 70 }],
   [UP + "2026/08/ChatGPT-Image-Aug-27-2026-09_49_15-AM.png", "img/hero-mobile.webp", 720, { q: 70, crop: { left: 0, top: 0, width: 978, height: 1027 } }],
-  [UP + "2026/07/Design-sem-nome-53.png", "img/logo-gm-sg.webp", 320, { q: 80, crop: { left: 144, top: 17, width: 862, height: 862 }, extra: [160] }],
+  [UP + "2026/07/Design-sem-nome-53.png", "img/logo-gm-sg.webp", 240, { q: 72, crop: { left: 144, top: 17, width: 862, height: 862 }, extra: [120] }],
   [UP + "2026/07/Design-sem-nome-53.png", "img/brasao.webp", 96, { q: 80, crop: { left: 144, top: 17, width: 862, height: 862 } }],
   [UP + "2026/07/Design-sem-nome-53.png", "img/favicon.png", 64, { png: true, crop: { left: 144, top: 17, width: 862, height: 862 } }],
   [UP + "2026/07/Design-sem-nome-53.png", "img/apple-touch-icon.png", 180, { png: true, crop: { left: 144, top: 17, width: 862, height: 862 } }],
