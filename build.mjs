@@ -75,7 +75,12 @@ await Promise.all(IMGS.map(async ([src, dest, w, o]) => {
 // ---- fontes do Google servidas localmente (pasta fonts/), sem bloquear a renderização ----
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
-const css = (await (await fetch(FONT_CSS, { headers: { "User-Agent": UA } })).text());
+let css = (await (await fetch(FONT_CSS, { headers: { "User-Agent": UA } })).text());
+// fonte larga dos titulos no estilo do video (opcional: se falhar, a pagina usa a fonte padrao)
+try {
+  const r = await fetch("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&display=swap", { headers: { "User-Agent": UA } });
+  if (r.ok) css += "\n" + await r.text(); else console.warn("Archivo indisponivel: HTTP " + r.status);
+} catch (e) { console.warn("Archivo indisponivel: " + e.message); }
 const blocks = [...css.matchAll(/\/\*\s*([\w-]+)\s*\*\/\s*(@font-face\s*\{[^}]*\})/g)].filter(m => m[1] === "latin").map(m => m[2]);
 if (!blocks.length) throw new Error("Não encontrei as fontes latin no CSS do Google");
 await mkdir(`${OUT}/fonts`, { recursive: true });

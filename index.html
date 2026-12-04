@@ -689,6 +689,56 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .mlogo.mbadge,.pbanner.pbadge{object-fit:contain;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
 .hchips .bdg{object-fit:contain;border-radius:0}
 .hero .rv{opacity:1!important;transform:none!important;transition:none!important}
+/* ======== ESTILO "VIDEO" (preto + mapa + linha azul/vermelha) ======== */
+:root{--black:#050507;--black2:#0b0c12;--vblue:#3a6bff;--vblue2:#5b85ff;--vred:#e5343f;--wide:"Archivo","Plus Jakarta Sans","Arial Black",sans-serif}
+.blk{background:radial-gradient(900px 520px at 0% 0%,rgba(58,107,255,.13),transparent 62%),radial-gradient(800px 480px at 100% 0%,rgba(229,52,63,.08),transparent 60%),radial-gradient(ellipse 90% 70% at 50% 45%,transparent 0%,var(--black) 88%),url("img/mapa.svg") center/cover no-repeat,var(--black);color:#fff}
+.vline{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--vblue) 0 50%,var(--vred) 50% 100%);z-index:2;pointer-events:none}
+.vx h2{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02}
+.vx h2 .g,.vx h2 b.g{background:none;-webkit-text-fill-color:currentColor;color:var(--vblue2)}
+.vx .eyebrow{color:#c9d2ea;letter-spacing:.2em}
+.vx .eyebrow::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--vblue);box-shadow:0 0 10px var(--vblue);margin-right:10px;vertical-align:2px}
+.vx .lead{color:#aab3c7}
+.blk .plan,.blk .mcard{background:rgba(13,14,21,.86);border-color:rgba(255,255,255,.08)}
+.blk .pitem{background:#0a0b11;border-color:rgba(255,255,255,.08)}
+.blk .mcard .icn{background:#0e1019;box-shadow:0 0 0 1px rgba(58,107,255,.5);color:var(--vblue2)}
+.blk .quote::before{color:var(--vblue)}
+.blk .mcard .bn{font-family:var(--wide);font-stretch:125%}
+
+/* apresentacao em video */
+.demo{overflow:hidden}
+.demo-head{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.demo-head h2{font-size:clamp(30px,4.2vw,54px)}
+.vplayer{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 6px rgba(58,107,255,.07),0 60px 120px -50px rgba(58,107,255,.6);isolation:isolate}
+.vplayer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--vblue) 0 50%,var(--vred) 50% 100%);z-index:3}
+.vplayer img,.vplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vplayer video{object-fit:contain;background:#000}
+.vplay{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-start;gap:14px;padding:clamp(14px,2.4vw,28px);border:0;cursor:pointer;color:#fff;font:inherit;text-align:left;background:linear-gradient(0deg,rgba(5,5,7,.78) 0%,rgba(5,5,7,0) 45%)}
+.vplay .pi{flex:none;width:clamp(54px,6vw,76px);height:clamp(54px,6vw,76px);border-radius:50%;display:grid;place-items:center;background:var(--vblue);box-shadow:0 0 0 0 rgba(58,107,255,.6),0 20px 50px -10px rgba(58,107,255,.8);animation:vpulse 2s infinite;transition:transform .25s}
+.vplay .pi svg{width:38%;height:38%;margin-left:6%;fill:#fff}
+.vplay:hover .pi{transform:scale(1.08)}
+.vplay .pt{display:flex;flex-direction:column;gap:4px}
+.vplay b{font-family:var(--wide);font-stretch:125%;text-transform:uppercase;font-size:clamp(14px,1.6vw,20px);letter-spacing:.01em;line-height:1.1}
+.vplay small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#c9d2ea;text-transform:uppercase}
+@keyframes vpulse{70%{box-shadow:0 0 0 22px rgba(58,107,255,0),0 20px 50px -10px rgba(58,107,255,.8)}100%{box-shadow:0 0 0 0 rgba(58,107,255,0),0 20px 50px -10px rgba(58,107,255,.8)}}
+.vfeat{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
+.vfeat li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(13,14,21,.8);border:1px solid rgba(255,255,255,.08);font-weight:600;font-size:14.5px}
+.vfeat li i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--vblue2);display:grid;place-items:center;color:#fff}
+.vfeat li i svg{width:13px;height:13px}
+@media (max-width:900px){.demo-head{grid-template-columns:1fr;gap:16px;margin-bottom:28px}.vfeat{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.vfeat{grid-template-columns:1fr}.vplayer{border-radius:14px}}
+
+/* card de preco no estilo do video */
+.price.pvx{background:radial-gradient(500px 260px at 50% 0%,rgba(58,107,255,.22),transparent 70%),radial-gradient(ellipse 90% 70% at 50% 50%,transparent 0%,var(--black) 90%),url("img/mapa.svg") center/cover no-repeat,var(--black);border:1px solid rgba(58,107,255,.45);box-shadow:0 0 0 6px rgba(58,107,255,.08),0 50px 90px -40px rgba(58,107,255,.55)}
+.price.pvx::before{inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--vblue) 0 50%,var(--vred) 50% 100%);border-radius:0}
+.price.pvx .pval{font-family:var(--wide);font-stretch:125%;letter-spacing:-.03em}
+.price.pvx .pval sup{color:var(--vblue2)}
+.price.pvx .pblack{background:var(--black);border-color:var(--vblue);box-shadow:0 0 0 4px rgba(58,107,255,.18),0 10px 30px -8px rgba(58,107,255,.7)}
+.price.pvx .pblack i{background:var(--vred)}
+.price.pvx .pays span{background:#0d0e15}
+.price.pvx .pbnote{background:rgba(58,107,255,.12);border-color:var(--vblue2)}
+.foot.blk .glow{background:radial-gradient(ellipse at 50% 0%,rgba(58,107,255,.22),transparent 65%)}
+.foot.vx h2{font-size:clamp(28px,4.2vw,54px)}
+.foot.vx .eyebrow::before{display:none}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -837,6 +887,31 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   </div>
 </section>
 
+<!-- ================= APRESENTACAO EM VIDEO ================= -->
+<section class="blk vx pad demo" id="apresentacao">
+  <span class="vline"></span>
+  <div class="wrap">
+    <div class="demo-head">
+      <div>
+        <span class="eyebrow rv">Plataforma completa · por dentro</span>
+        <h2 class="rv d1">Veja a plataforma <span class="g">da GM de São Gonçalo</span></h2>
+      </div>
+      <p class="lead rv d2">Apostila interativa do edital, questões no padrão Selecon, plano de estudos e simulados com nota no critério do edital. Dê o play e veja tudo funcionando por dentro.</p>
+    </div>
+    <div class="vplayer rv" id="vplayer">
+      <img src="img/apresentacao-poster.webp" srcset="img/apresentacao-poster-640.webp 640w, img/apresentacao-poster.webp 1280w" sizes="(max-width:1180px) 92vw, 1140px" width="1280" height="720" alt="Apresentação da plataforma do Instituto Souto para a Guarda Municipal de São Gonçalo" loading="lazy" decoding="async">
+      <button class="vplay" type="button" aria-label="Assistir à apresentação da plataforma"><span class="pi"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span><span class="pt"><b>Assistir apresentação</b><small>0:39 · com som</small></span></button>
+    </div>
+    <ul class="vfeat">
+      <li class="rv"><i><svg><use href="#i-check"/></svg></i>Apostila interativa do edital</li>
+      <li class="rv d1"><i><svg><use href="#i-check"/></svg></i>625 questões no padrão Selecon</li>
+      <li class="rv d2"><i><svg><use href="#i-check"/></svg></i>Plano de estudos pelo edital</li>
+      <li class="rv d3"><i><svg><use href="#i-check"/></svg></i>5 simulados de 80 questões</li>
+    </ul>
+    <div class="center" style="margin-top:40px"><div class="cta-row rv"><a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Garanta seu acesso</a></div></div>
+  </div>
+</section>
+
 <!-- ================= FOCUS ================= -->
 <!-- ================= PROVA: DUQUE DE CAXIAS ================= -->
 <section class="light white pad proof">
@@ -951,9 +1026,10 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= METHOD ================= -->
-<section class="method pad notch" style="--prev:var(--paper)">
+<section class="method blk vx pad notch" style="--prev:var(--paper)">
+  <span class="vline"></span>
   <div class="wrap center">
-    <span class="eyebrow rv">// por que a maioria reprova</span>
+    <span class="eyebrow rv">Por que a maioria reprova</span>
     <p class="rv" style="color:var(--gray);font-size:14px;margin-bottom:10px"><b style="color:#fff">+4.000 alunos</b> aprovados com o Prof. Ismael Souto</p>
     <h2 class="rv d1">A maioria reprova pelos <b class="g">mesmos erros</b></h2>
     <p class="lead rv d2" style="margin-top:16px">Com 600 vagas e salário de R$ 5.124,76 + benefícios, a concorrência na GM de São Gonçalo é enorme. O problema quase nunca é inteligência.</p>
@@ -984,7 +1060,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= OPORTUNIDADE ================= -->
-<section class="light white pad notch" style="--prev:var(--bg)">
+<section class="light white pad notch" style="--prev:var(--black)">
   <div class="wrap ogrid">
     <div>
       <span class="eyebrow rv">// edital publicado</span>
@@ -1077,7 +1153,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
       <p class="notfull rv">Mas você não vai pagar R$ 5.079!</p>
     </div>
 
-    <div class="price rv d1" id="preco">
+    <div class="price pvx rv d1" id="preco">
       <img class="pbanner pbadge" src="img/logo-gm-sg-120.webp" alt="Brasão da Guarda Municipal de São Gonçalo" width="120" height="120" loading="lazy" decoding="async">
       <div class="pbrand"><svg><use href="#badge"/></svg>Instituto Souto</div>
       <span class="pblack"><i></i>OFERTA POR TEMPO LIMITADO<i></i></span>
@@ -1178,7 +1254,8 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 
 </main>
 <!-- ================= FOOTER ================= -->
-<footer class="foot notch center" style="--prev:var(--paper)">
+<footer class="foot blk vx notch center" style="--prev:var(--paper)">
+  <span class="vline"></span>
   <div class="glow"></div>
   <div class="wrap" style="position:relative">
     <span class="eyebrow rv"><span class="dot" style="display:inline-block;margin-right:8px;vertical-align:middle"></span>Edital publicado · prova em 31/01/2027</span>
@@ -1416,6 +1493,12 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   });
   all();window.addEventListener('load',function(){all();setTimeout(all,1500)});
 })();
+</script>
+<script>
+(function(){var p=document.getElementById('vplayer');if(!p)return;var b=p.querySelector('.vplay');
+b.addEventListener('click',function(){var v=document.createElement('video');v.src='video/apresentacao.mp4';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=p.querySelector('img').currentSrc||'img/apresentacao-poster.webp';
+p.appendChild(v);b.remove();var i=p.querySelector('img');if(i)i.remove();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+if(window.fbq)try{fbq('trackCustom','AssistiuApresentacao')}catch(e){}});})();
 </script>
 </body>
 </html>
