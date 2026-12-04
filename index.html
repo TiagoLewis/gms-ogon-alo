@@ -690,11 +690,11 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .hchips .bdg{object-fit:contain;border-radius:0}
 .hero .rv{opacity:1!important;transform:none!important;transition:none!important}
 /* ======== ESTILO "VIDEO" (preto + mapa + linha azul/vermelha) ======== */
-:root{--black:#050507;--black2:#0b0c12;--vblue:#3a6bff;--vblue2:#5b85ff;--vred:#e5343f;--wide:"Archivo","Plus Jakarta Sans","Arial Black",sans-serif}
+:root{--black:#050507;--black2:#0b0c12;--vblue:#3a6bff;--vblue2:#5b85ff;--vred:#e5343f;--wide:var(--font)}
 .blk{background:radial-gradient(900px 520px at 0% 0%,rgba(58,107,255,.13),transparent 62%),radial-gradient(800px 480px at 100% 0%,rgba(229,52,63,.08),transparent 60%),radial-gradient(ellipse 90% 70% at 50% 45%,transparent 0%,var(--black) 88%),url("img/mapa.svg") center/cover no-repeat,var(--black);color:#fff}
 .vline{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--vblue) 0 50%,var(--vred) 50% 100%);z-index:2;pointer-events:none}
-.vx h2{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02}
-.vx h2 .g,.vx h2 b.g{background:none;-webkit-text-fill-color:currentColor;color:var(--vblue2)}
+.vx h2,.gt{font-weight:400;letter-spacing:-.035em;line-height:1.06;background:linear-gradient(180deg,#fff 20%,#b9c6ea 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.06em}
+.vx h2 .g,.vx h2 b.g,.gt .g,.gt b.g{font-weight:400;background:linear-gradient(95deg,#a9c0ff 0%,#6f93ff 45%,#3a6bff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .vx .eyebrow{color:#c9d2ea;letter-spacing:.2em}
 .vx .eyebrow::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--vblue);box-shadow:0 0 10px var(--vblue);margin-right:10px;vertical-align:2px}
 .vx .lead{color:#aab3c7}
@@ -702,24 +702,34 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .blk .pitem{background:#0a0b11;border-color:rgba(255,255,255,.08)}
 .blk .mcard .icn{background:#0e1019;box-shadow:0 0 0 1px rgba(58,107,255,.5);color:var(--vblue2)}
 .blk .quote::before{color:var(--vblue)}
-.blk .mcard .bn{font-family:var(--wide);font-stretch:125%}
+.blk .mcard .bn{font-family:var(--wide)}
 
-/* apresentacao em video */
+/* apresentacao em video (estilo VSL) */
 .demo{overflow:hidden}
 .demo-head{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
-.demo-head h2{font-size:clamp(30px,4.2vw,54px)}
-.vplayer{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 6px rgba(58,107,255,.07),0 60px 120px -50px rgba(58,107,255,.6);isolation:isolate}
-.vplayer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--vblue) 0 50%,var(--vred) 50% 100%);z-index:3}
-.vplayer img,.vplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vplayer video{object-fit:contain;background:#000}
-.vplay{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-start;gap:14px;padding:clamp(14px,2.4vw,28px);border:0;cursor:pointer;color:#fff;font:inherit;text-align:left;background:linear-gradient(0deg,rgba(5,5,7,.78) 0%,rgba(5,5,7,0) 45%)}
-.vplay .pi{flex:none;width:clamp(54px,6vw,76px);height:clamp(54px,6vw,76px);border-radius:50%;display:grid;place-items:center;background:var(--vblue);box-shadow:0 0 0 0 rgba(58,107,255,.6),0 20px 50px -10px rgba(58,107,255,.8);animation:vpulse 2s infinite;transition:transform .25s}
-.vplay .pi svg{width:38%;height:38%;margin-left:6%;fill:#fff}
-.vplay:hover .pi{transform:scale(1.08)}
-.vplay .pt{display:flex;flex-direction:column;gap:4px}
-.vplay b{font-family:var(--wide);font-stretch:125%;text-transform:uppercase;font-size:clamp(14px,1.6vw,20px);letter-spacing:.01em;line-height:1.1}
-.vplay small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#c9d2ea;text-transform:uppercase}
-@keyframes vpulse{70%{box-shadow:0 0 0 22px rgba(58,107,255,0),0 20px 50px -10px rgba(58,107,255,.8)}100%{box-shadow:0 0 0 0 rgba(58,107,255,0),0 20px 50px -10px rgba(58,107,255,.8)}}
+.demo-head h2{font-size:clamp(32px,4.4vw,58px)}
+.vplayer{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 6px rgba(69,100,255,.08),0 60px 120px -50px rgba(69,100,255,.6);isolation:isolate;-webkit-user-select:none;user-select:none}
+.vplayer img,.vplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vplayer video{background:#000}
+.vplayer img{z-index:1;transition:opacity .4s}
+.vplayer.playing img{opacity:0}
+.vblock{position:absolute;inset:0;z-index:3;cursor:pointer}
+.vaudio,.vpause{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.vaudio .box{pointer-events:auto;cursor:pointer;background:#4564ff;border:2px solid #fff;border-radius:16px;padding:22px 26px;box-shadow:0 0 30px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(300px,78%);color:#fff;text-align:center;animation:vfade .8s ease;font:inherit}
+.vaudio .box p{font-size:clamp(15px,1.8vw,19px);font-weight:700;line-height:1.2}
+.vaudio .box svg{width:clamp(54px,7vw,84px);height:auto;margin:4px 0}
+.vaudio .w1,.vaudio .w2{animation:vwave 1.2s ease-in-out infinite}
+.vaudio .w2{animation-delay:.2s}
+.vaudio .x{animation:vx 1.2s ease-in-out infinite}
+@keyframes vwave{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes vx{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes vfade{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.vpause{display:none}
+.vplayer.paused .vpause{display:flex}
+.vpause span{pointer-events:auto;cursor:pointer;width:clamp(64px,8vw,90px);height:clamp(64px,8vw,90px);border-radius:50%;background:rgba(69,100,255,.88);display:grid;place-items:center;box-shadow:0 0 15px rgba(0,0,0,.25);transition:background .3s,transform .2s}
+.vpause span:hover{background:#4564ff;transform:scale(1.05)}
+.vpause svg{width:36%;height:36%;margin-left:6%;fill:#fff}
+.vprog{position:absolute;left:0;bottom:0;height:6px;width:0;background:#fff;z-index:5;transition:width .25s linear}
 .vfeat{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
 .vfeat li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(13,14,21,.8);border:1px solid rgba(255,255,255,.08);font-weight:600;font-size:14.5px}
 .vfeat li i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--vblue2);display:grid;place-items:center;color:#fff}
@@ -730,7 +740,7 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 /* card de preco no estilo do video */
 .price.pvx{background:radial-gradient(500px 260px at 50% 0%,rgba(58,107,255,.22),transparent 70%),radial-gradient(ellipse 90% 70% at 50% 50%,transparent 0%,var(--black) 90%),url("img/mapa.svg") center/cover no-repeat,var(--black);border:1px solid rgba(58,107,255,.45);box-shadow:0 0 0 6px rgba(58,107,255,.08),0 50px 90px -40px rgba(58,107,255,.55)}
 .price.pvx::before{inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--vblue) 0 50%,var(--vred) 50% 100%);border-radius:0}
-.price.pvx .pval{font-family:var(--wide);font-stretch:125%;letter-spacing:-.03em}
+.price.pvx .pval{font-family:var(--wide);letter-spacing:-.03em}
 .price.pvx .pval sup{color:var(--vblue2)}
 .price.pvx .pblack{background:var(--black);border-color:var(--vblue);box-shadow:0 0 0 4px rgba(58,107,255,.18),0 10px 30px -8px rgba(58,107,255,.7)}
 .price.pvx .pblack i{background:var(--vred)}
@@ -739,6 +749,53 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .foot.blk .glow{background:radial-gradient(ellipse at 50% 0%,rgba(58,107,255,.22),transparent 65%)}
 .foot.vx h2{font-size:clamp(28px,4.2vw,54px)}
 .foot.vx .eyebrow::before{display:none}
+/* ---------- PROVA (redesenho) ---------- */
+.proof{background:radial-gradient(900px 520px at 100% 30%,rgba(69,100,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(229,52,63,.06),transparent 60%),#070a1c;color:#fff;overflow:hidden}
+.proof .pgrid{grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px)}
+.proof h2{font-size:clamp(32px,4.2vw,54px)}
+.proof .lead b{color:#fff;font-weight:600}
+.pe{color:#c9d2ea!important;letter-spacing:.2em}
+.pe::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4564ff;box-shadow:0 0 10px #4564ff;margin-right:10px;vertical-align:2px}
+.pfeats{display:grid;gap:10px}
+.pf{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07)}
+.pf b{display:block;font-size:15px;font-weight:700;color:#fff}
+.pf small{display:block;font-size:13.5px;color:#9aa6c2;line-height:1.4}
+.pfi{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(69,100,255,.14);border:1px solid rgba(69,100,255,.4);color:#9db4ff}
+.pfi svg{width:17px;height:17px}
+.dossie{position:relative;border-radius:22px;background:linear-gradient(180deg,#0b0f26,#080a18);border:1px solid rgba(255,255,255,.09);box-shadow:0 0 0 6px rgba(69,100,255,.05),0 50px 100px -40px rgba(69,100,255,.5);overflow:hidden}
+.dossie::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4564ff 0 50%,#e5343f 50% 100%)}
+.dsh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.07)}
+.dsl{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c9d2ea}
+.dsl i{width:7px;height:7px;border-radius:50%;background:#4564ff;box-shadow:0 0 10px #4564ff}
+.dss{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3ee07c;background:rgba(62,224,124,.1);border:1px solid rgba(62,224,124,.35);padding:5px 11px;border-radius:999px}
+.dss svg{width:12px;height:12px}
+.dsm{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(255,255,255,.07)}
+.dsm div{padding:14px 22px}
+.dsm div+div{border-left:1px solid rgba(255,255,255,.07)}
+.dsm small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7f8bab;margin-bottom:4px}
+.dsm b{font-size:14.5px;font-weight:700}
+.dsm b.ok{color:#3ee07c}
+.dst{list-style:none;padding:22px 22px 6px;position:relative}
+.dst li{position:relative;display:flex;gap:16px;padding-bottom:22px}
+.dst li:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:linear-gradient(180deg,rgba(69,100,255,.7),rgba(69,100,255,.15))}
+.dst .dn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:#c9d6ff;background:#0e1430;border:1px solid rgba(69,100,255,.5)}
+.dst li.ok .dn{background:#13853e;border-color:#3ee07c;color:#fff;box-shadow:0 0 0 5px rgba(62,224,124,.12)}
+.dst .dn svg{width:16px;height:16px}
+.dc{flex:1;min-width:0;padding-top:2px}
+.dc small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f8bab;margin-bottom:3px}
+.dc>b{display:block;font-size:16px;font-weight:700;margin-bottom:4px}
+.dc>p{font-size:13.5px;color:#9aa6c2}
+.dst li.ok .dc>b{color:#3ee07c}
+.dpost{display:flex;gap:11px;align-items:flex-start;margin-top:10px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.dpost img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #4564ff}
+.dpost strong{display:block;font-size:13px}
+.dpost p{font-size:14px;color:#dfe4f2;line-height:1.45}
+.dpost em{font-style:normal;color:#9db4ff;font-weight:700}
+.dsn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 22px;background:rgba(69,100,255,.1);border-top:1px solid rgba(69,100,255,.25);font-size:13.5px;color:#9aa6c2}
+.dsn b{color:#fff}
+.dsn svg{width:16px;height:16px;color:#9db4ff;margin-left:auto}
+@media (max-width:900px){.proof .pgrid{grid-template-columns:1fr}}
+@media (max-width:600px){.dsm{grid-template-columns:1fr 1fr}.dsm div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.07)}.dsh,.dsm div,.dst,.dsn{padding-left:16px;padding-right:16px}.dsn svg{display:none}}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -899,8 +956,18 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
       <p class="lead rv d2">Apostila interativa do edital, questões no padrão Selecon, plano de estudos e simulados com nota no critério do edital. Dê o play e veja tudo funcionando por dentro.</p>
     </div>
     <div class="vplayer rv" id="vplayer">
-      <img src="img/apresentacao-poster.webp" srcset="img/apresentacao-poster-640.webp 640w, img/apresentacao-poster.webp 1280w" sizes="(max-width:1180px) 92vw, 1140px" width="1280" height="720" alt="Apresentação da plataforma do Instituto Souto para a Guarda Municipal de São Gonçalo" loading="lazy" decoding="async">
-      <button class="vplay" type="button" aria-label="Assistir à apresentação da plataforma"><span class="pi"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span><span class="pt"><b>Assistir apresentação</b><small>0:39 · com som</small></span></button>
+      <video id="vsl" muted playsinline loop preload="none" disablepictureinpicture controlslist="nodownload noplaybackrate" aria-label="Apresentação da plataforma do Instituto Souto para a GM de São Gonçalo"></video>
+      <img src="img/apresentacao-poster.webp" srcset="img/apresentacao-poster-640.webp 640w, img/apresentacao-poster.webp 1280w" sizes="(max-width:1180px) 92vw, 1140px" width="1280" height="720" alt="" loading="lazy" decoding="async">
+      <div class="vblock" id="vblock"></div>
+      <div class="vaudio" id="vaudio">
+        <button class="box" type="button" id="vunmute" aria-label="Ativar o som do vídeo">
+          <p>Clique aqui</p>
+          <svg viewBox="0 0 64 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h9l12-10v32L15 30H6z" fill="#fff"/><path class="w1" d="M36 17a10 10 0 0 1 0 14"/><path class="w2" d="M42 11a18 18 0 0 1 0 26"/><g class="x"><path d="M50 18l10 12M60 18L50 30"/></g></svg>
+          <p>para ativar o som</p>
+        </button>
+      </div>
+      <div class="vpause"><span id="vresume" role="button" aria-label="Continuar o vídeo"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div>
+      <div class="vprog" id="vprog"></div>
     </div>
     <ul class="vfeat">
       <li class="rv"><i><svg><use href="#i-check"/></svg></i>Apostila interativa do edital</li>
@@ -914,41 +981,50 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 
 <!-- ================= FOCUS ================= -->
 <!-- ================= PROVA: DUQUE DE CAXIAS ================= -->
-<section class="light white pad proof">
+<section class="pad proof" id="prova">
+  <span class="vline"></span>
   <div class="wrap pgrid">
     <div>
-      <span class="eyebrow rv">// prova do método</span>
-      <h2 class="rv d1">Ele acertou as matérias da <b class="g">GM de Duque de Caxias</b> antes do edital sair</h2>
-      <p class="lead rv d2" style="margin:18px 0 22px">Antes da publicação do edital, o Prof. Ismael apontou as matérias que a <b style="color:var(--pink)">banca IDIB</b> ia cobrar no concurso da Guarda Municipal de Duque de Caxias. Quando o edital saiu, <b style="color:var(--pink)">as matérias bateram</b>. É esse mesmo raio-X da banca que você recebe na Mentoria GM São Gonçalo.</p>
-      <ul class="pchecks rv d3">
-        <li><b>Método testado:</b> previsão confirmada em concurso de Guarda Municipal no RJ</li>
-        <li><b>Antes do edital:</b> previsão divulgada antes da publicação oficial</li>
-        <li><b>Sem achismo:</b> leitura do padrão da banca, aplicada agora ao Instituto Selecon</li>
-      </ul>
-      <div class="cta-row rv d4" style="margin-top:28px"><a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero o raio-X da banca</a></div>
+      <span class="eyebrow pe rv">Prova do método</span>
+      <h2 class="gt rv d1">Ele acertou as matérias da <b class="g">GM de Duque de Caxias</b> antes do edital sair</h2>
+      <p class="lead rv d2" style="margin:20px 0 28px">Antes da publicação do edital, o Prof. Ismael apontou as matérias que a <b>banca IDIB</b> ia cobrar no concurso da Guarda Municipal de Duque de Caxias. Quando o edital saiu, <b>as matérias bateram</b>. É esse mesmo raio-X da banca que você recebe na Mentoria GM São Gonçalo.</p>
+      <div class="pfeats">
+        <div class="pf rv"><span class="pfi"><svg><use href="#i-check"/></svg></span><div><b>Método testado</b><small>Previsão confirmada em concurso de Guarda Municipal no RJ</small></div></div>
+        <div class="pf rv d1"><span class="pfi"><svg><use href="#i-cal"/></svg></span><div><b>Antes do edital</b><small>Previsão divulgada antes da publicação oficial</small></div></div>
+        <div class="pf rv d2"><span class="pfi"><svg><use href="#i-target"/></svg></span><div><b>Sem achismo</b><small>Leitura do padrão da banca, aplicada agora ao Instituto Selecon</small></div></div>
+      </div>
+      <div class="cta-row rv d3" style="margin-top:30px"><a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero o raio-X da banca</a></div>
     </div>
-    <div class="ptl rv d1">
-      <span class="stamp">BANCA<br>IDIB</span>
-      <div class="pstep">
-        <span class="ptag2">ANTES DO EDITAL</span>
-        <div class="pshot" id="provaBox">
-          <div class="ppost" id="provaPh">
-            <div class="pph"><img src="img/avatar-ismael.webp" alt="" width="36" height="36" loading="lazy"><span><b>profismaelsouto</b><small>Previsão · GM Duque de Caxias</small></span></div>
-            <p>“Essas são as matérias que a <b>IDIB</b> vai cobrar na GM de Duque de Caxias.”</p>
-            <i></i><i></i><i style="width:62%"></i>
+
+    <div class="dossie rv d1">
+      <div class="dsh"><span class="dsl"><i></i>Raio-X da banca</span><span class="dss"><svg><use href="#i-check"/></svg>Confirmado</span></div>
+      <div class="dsm">
+        <div><small>Concurso</small><b>GM Duque de Caxias</b></div>
+        <div><small>Banca</small><b>IDIB</b></div>
+        <div><small>Resultado</small><b class="ok">Matérias bateram</b></div>
+      </div>
+      <ol class="dst">
+        <li>
+          <span class="dn">01</span>
+          <div class="dc"><small>Antes do edital</small><b>Prof. Ismael publica a previsão</b>
+            <div class="dpost"><img src="img/avatar-ismael.webp" alt="" width="36" height="36" loading="lazy"><div><strong>profismaelsouto</strong><p>“Essas são as matérias que a <em>IDIB</em> vai cobrar na GM de Duque de Caxias.”</p></div></div>
           </div>
-        </div>
-      </div>
-      <div class="plink"></div>
-      <div class="pstep ok">
-        <span class="ptag2">EDITAL PUBLICADO</span>
-        <div class="pres"><span class="bigck"><svg><use href="#i-check"/></svg></span><div><b>Matérias confirmadas</b><small>A previsão bateu com o edital oficial</small></div></div>
-      </div>
+        </li>
+        <li>
+          <span class="dn">02</span>
+          <div class="dc"><small>Edital publicado</small><b>A banca IDIB divulga o conteúdo oficial</b><p>As disciplinas do edital são comparadas com a previsão.</p></div>
+        </li>
+        <li class="ok">
+          <span class="dn"><svg><use href="#i-check"/></svg></span>
+          <div class="dc"><small>Resultado</small><b>Previsão confirmada</b><p>As matérias apontadas bateram com o edital oficial.</p></div>
+        </li>
+      </ol>
+      <div class="dsn"><span>Agora aplicado à</span><b>Instituto Selecon · GM São Gonçalo</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
     </div>
   </div>
 </section>
 
-<section class="light pad focus notch" style="--prev:var(--paper2)">
+<section class="light pad focus notch" style="--prev:#070a1c">
   <div class="wrap">
     <span class="pill rv"><i><svg><use href="#i-target"/></svg></i>O que é a mentoria</span>
     <div class="focus-head">
@@ -1495,10 +1571,23 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 })();
 </script>
 <script>
-(function(){var p=document.getElementById('vplayer');if(!p)return;var b=p.querySelector('.vplay');
-b.addEventListener('click',function(){var v=document.createElement('video');v.src='video/apresentacao.mp4';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=p.querySelector('img').currentSrc||'img/apresentacao-poster.webp';
-p.appendChild(v);b.remove();var i=p.querySelector('img');if(i)i.remove();var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
-if(window.fbq)try{fbq('trackCustom','AssistiuApresentacao')}catch(e){}});})();
+(function(){var p=document.getElementById('vplayer'),v=document.getElementById('vsl');if(!p||!v)return;
+var au=document.getElementById('vaudio'),pr=document.getElementById('vprog'),on=0,user=0;
+function load(){if(on)return;on=1;v.src='video/apresentacao.mp4';v.preload='auto'}
+function play(){var x=v.play();if(x&&x.catch)x.catch(function(){p.classList.add('paused')})}
+v.addEventListener('playing',function(){p.classList.add('playing');p.classList.remove('paused')});
+v.addEventListener('pause',function(){if(user)p.classList.add('paused')});
+v.addEventListener('timeupdate',function(){if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%'});
+v.addEventListener('ended',function(){p.classList.add('paused')});
+if('IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){load();if(!user)play()}else if(!user&&!v.paused){v.pause()}})},{rootMargin:'150px 0px'}).observe(p)}else{load();play()}
+document.getElementById('vunmute').addEventListener('click',function(){load();user=1;v.loop=false;v.muted=false;v.currentTime=0;play();au.style.display='none';
+  if(window.fbq)try{fbq('trackCustom','AssistiuApresentacao')}catch(e){}});
+document.getElementById('vresume').addEventListener('click',function(){play()});
+document.getElementById('vblock').addEventListener('click',function(){if(au.style.display!=='none'){document.getElementById('vunmute').click();return}
+  user=1;if(v.paused)play();else v.pause()});
+p.addEventListener('contextmenu',function(e){e.preventDefault()});
+})();
 </script>
 </body>
 </html>
