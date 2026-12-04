@@ -729,6 +729,18 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .vpause span{pointer-events:auto;cursor:pointer;width:clamp(64px,8vw,90px);height:clamp(64px,8vw,90px);border-radius:50%;background:rgba(69,100,255,.88);display:grid;place-items:center;box-shadow:0 0 15px rgba(0,0,0,.25);transition:background .3s,transform .2s}
 .vpause span:hover{background:#4564ff;transform:scale(1.05)}
 .vpause svg{width:36%;height:36%;margin-left:6%;fill:#fff}
+.vfs{position:absolute;right:12px;bottom:16px;z-index:6;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(5,5,7,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,transform .2s}
+.vfs:hover{background:rgba(69,100,255,.85);transform:scale(1.04)}
+.vfs svg{width:18px;height:18px}
+.vfs .out{display:none}
+.vplayer.fs .vfs .in{display:none}.vplayer.fs .vfs .out{display:block}
+.vplayer.fs .vfs span{display:none}
+@media (max-width:600px){.vaudio{align-items:flex-start;padding-top:14px}.vaudio .box{width:auto;padding:10px 18px;gap:2px;border-radius:12px}.vaudio .box p{font-size:14px}.vaudio .box svg{width:40px}.vfs{right:8px;bottom:12px;height:34px;padding:0 11px;font-size:12px}}
+@media (min-width:901px){.vfs span{display:none}.vfs{width:40px;padding:0;justify-content:center}}
+.vplayer:fullscreen{width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#000}
+.vplayer:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:#000}
+.vplayer:fullscreen video,.vplayer:fullscreen img{object-fit:contain}
+.vplayer:-webkit-full-screen video{object-fit:contain}
 .vprog{position:absolute;left:0;bottom:0;height:6px;width:0;background:#fff;z-index:5;transition:width .25s linear}
 .vfeat{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
 .vfeat li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(13,14,21,.8);border:1px solid rgba(255,255,255,.08);font-weight:600;font-size:14.5px}
@@ -1018,6 +1030,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
         </button>
       </div>
       <div class="vpause"><span id="vresume" role="button" aria-label="Continuar o vídeo"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div>
+      <button class="vfs" id="vfs" type="button" aria-label="Ver o vídeo em tela cheia"><svg class="in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Tela cheia</span></button>
       <div class="vprog" id="vprog"></div>
     </div>
     <ul class="vfeat">
@@ -1638,6 +1651,17 @@ document.getElementById('vresume').addEventListener('click',function(){play()});
 document.getElementById('vblock').addEventListener('click',function(){if(au.style.display!=='none'){document.getElementById('vunmute').click();return}
   user=1;if(v.paused)play();else v.pause()});
 p.addEventListener('contextmenu',function(e){e.preventDefault()});
+var fb=document.getElementById('vfs');
+function isFs(){return document.fullscreenElement===p||document.webkitFullscreenElement===p}
+function sync(){p.classList.toggle('fs',isFs());if(!isFs()&&screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock()}catch(e){}}
+document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+fb.addEventListener('click',function(e){e.stopPropagation();
+  if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  if(au.style.display!=='none'){document.getElementById('vunmute').click()}else{load();if(v.paused)play()}
+  var rq=p.requestFullscreen||p.webkitRequestFullscreen;
+  if(rq){var r=rq.call(p);var lk=function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})};if(r&&r.then)r.then(lk).catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});else lk()}
+  else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}
+});
 })();
 </script>
 </body>
