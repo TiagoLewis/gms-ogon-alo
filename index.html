@@ -796,6 +796,54 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .dsn svg{width:16px;height:16px;color:#9db4ff;margin-left:auto}
 @media (max-width:900px){.proof .pgrid{grid-template-columns:1fr}}
 @media (max-width:600px){.dsm{grid-template-columns:1fr 1fr}.dsm div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.07)}.dsh,.dsm div,.dst,.dsn{padding-left:16px;padding-right:16px}.dsn svg{display:none}}
+/* ---------- EDITAL (ficha profissional) ---------- */
+.edital{background:radial-gradient(900px 500px at 85% 0%,rgba(69,100,255,.14),transparent 60%),#070a1c}
+.edital .ed-head{margin-bottom:40px}
+.edital .ed-head h2,.edital .disc-head h2{font-size:clamp(32px,4.2vw,54px)}
+.ed-stats{display:flex;justify-content:flex-end;gap:0}
+.ed-stats div{padding:4px 28px;display:flex;align-items:center;gap:14px}
+.ed-stats div+div{border-left:1px solid rgba(255,255,255,.1)}
+.ed-stats div:last-child{padding-right:0}
+.ed-stats strong{font-size:clamp(44px,5vw,60px);font-weight:400;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff 20%,#b9c6ea);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ed-stats .hot strong{background:linear-gradient(95deg,#a9c0ff,#3a6bff);-webkit-background-clip:text;background-clip:text}
+.ed-stats span{font-size:13px;color:#9aa6c2;line-height:1.4}
+.ficha{border-radius:22px;background:linear-gradient(180deg,#0b0f26,#080a18);border:1px solid rgba(255,255,255,.09);box-shadow:0 50px 100px -50px rgba(69,100,255,.45);overflow:hidden;position:relative}
+.ficha::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4564ff 0 50%,#e5343f 50% 100%)}
+.efh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.efgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.efc{padding:20px 24px 22px;border-right:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);transition:background .3s}
+.efc:hover{background:rgba(69,100,255,.05)}
+.efgrid .efc:nth-child(4n){border-right:0}
+.efc.w2{grid-column:span 2}
+.efgrid .efc:nth-last-child(-n+2){border-bottom:0}
+.efgrid .efc:nth-child(10){border-right:0}
+.efc small{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f8bab;margin-bottom:8px}
+.efc small svg{width:14px;height:14px;color:#6f93ff}
+.efc b{display:block;font-size:17px;font-weight:600;line-height:1.3;color:#fff;letter-spacing:-.01em}
+.efc em{display:block;font-style:normal;font-size:13px;color:#8d99b8;margin-top:3px}
+.efc.hot b{background:linear-gradient(95deg,#c3d2ff,#6f93ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dss{white-space:nowrap}
+@media (max-width:600px){.efh .dsl{font-size:10px;letter-spacing:.1em}.ed-stats strong{font-size:40px}}
+.dtable{border-radius:22px;background:linear-gradient(180deg,#0b0f26,#080a18);border:1px solid rgba(255,255,255,.09);overflow:hidden;max-width:980px;margin:0 auto}
+.dr{display:grid;grid-template-columns:1.6fr .6fr .6fr 1.6fr;gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.07)}
+.dr:last-child{border-bottom:0}
+.dth{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f8bab;padding-top:14px;padding-bottom:14px;background:rgba(255,255,255,.02)}
+.dnm{font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dnm i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9db4ff;border:1px solid rgba(69,100,255,.5);background:rgba(69,100,255,.12);border-radius:999px;padding:2px 8px}
+.dq,.dp{font-size:16px;color:#dfe4f2;font-variant-numeric:tabular-nums}
+.dth .dq,.dth .dp,.dth .dnm{font-size:10.5px;color:#7f8bab;font-weight:400}
+.dbar{display:flex;align-items:center;gap:12px}
+.dbar i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.dbar i::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--w)*2.5);max-width:100%;border-radius:9px;background:linear-gradient(90deg,#3a6bff,#8fb0ff)}
+.dbar>b{font-family:var(--mono);font-size:12px;color:#c9d2ea;width:34px;text-align:right}
+.dr.hot{background:linear-gradient(90deg,rgba(69,100,255,.12),transparent 70%)}
+.dr.hot .dbar i::after{background:linear-gradient(90deg,#4564ff,#a9c0ff);box-shadow:0 0 12px rgba(69,100,255,.7)}
+.dtf{background:rgba(255,255,255,.02)}
+.dtf .dnm,.dtf .dq,.dtf .dp{font-weight:700;color:#fff}
+.dnote{font-size:13.5px;color:#9aa6c2}
+.dnote b{color:#fff}
+@media (max-width:1080px){.efgrid{grid-template-columns:repeat(2,1fr)}.efgrid .efc{border-right:1px solid rgba(255,255,255,.07)!important;border-bottom:1px solid rgba(255,255,255,.07)!important}.efgrid .efc:nth-child(2n){border-right:0!important}.efc.w2{grid-column:span 2;border-right:0!important}.efgrid .efc:last-child{border-bottom:0!important}.ed-stats{justify-content:flex-start}.ed-stats div:first-child{padding-left:0}}
+@media (max-width:600px){.efh{padding:16px}.efc{padding:16px}.efc b{font-size:15.5px}.dr{grid-template-columns:1fr auto;gap:6px 14px;padding:14px 16px}.dr .dq{display:none}.dr .dbar{grid-column:1/-1}.dth .dbar{display:none}.dp::after{content:" pts";color:#7f8bab;font-size:12px}.dth .dp::after{content:""}.ed-stats div{padding:4px 18px}.ed-stats span{font-size:12px}}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -902,42 +950,45 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   <div class="wrap">
     <div class="ed-head">
       <div>
-        <span class="eyebrow rv">// edital publicado</span>
-        <h2 class="rv d1">Saiu o edital: tudo o que você precisa saber da <b class="g">GM de São Gonçalo</b></h2>
+        <span class="eyebrow pe rv">Edital publicado</span>
+        <h2 class="gt rv d1">Saiu o edital: tudo o que você precisa saber da <b class="g">GM de São Gonçalo</b></h2>
       </div>
-      <div class="ed-count rv d2">
-        <div><strong>600</strong><small>vagas no total (100 + 500 CR)</small></div>
-        <div class="hot"><strong id="cdProva">--</strong><small>dias até a prova</small></div>
+      <div class="ed-stats rv d2">
+        <div><strong>600</strong><span>vagas no total<br>100 + 500 CR</span></div>
+        <div class="hot"><strong id="cdProva">--</strong><span>dias até a prova<br>31/01/2027</span></div>
       </div>
     </div>
-    <div class="ed-grid">
-      <div class="ed-i rv"><span class="icn"><svg><use href="#i-shield"/></svg></span><div><small>Cargo</small><b>Guarda Municipal Nível II</b></div></div>
-      <div class="ed-i hot rv d1"><span class="icn"><svg><use href="#i-users"/></svg></span><div><small>Vagas</small><b>100 imediatas + 500 CR</b><em>cadastro reserva</em></div></div>
-      <div class="ed-i rv d2"><span class="icn"><svg><use href="#i-pen"/></svg></span><div><small>Banca</small><b>Instituto Selecon</b></div></div>
-      <div class="ed-i rv d3"><span class="icn"><svg><use href="#i-list"/></svg></span><div><small>Escolaridade</small><b>Nível médio</b></div></div>
-      <div class="ed-i rv"><span class="icn"><svg><use href="#i-check"/></svg></span><div><small>Idade</small><b>18 a 35 anos</b><em>completos até o fim das inscrições</em></div></div>
-      <div class="ed-i rv d1"><span class="icn"><svg><use href="#i-trend"/></svg></span><div><small>Altura mínima</small><b>1,60 m (homens)</b><em>1,55 m (mulheres)</em></div></div>
-      <div class="ed-i hot rv d2"><span class="icn"><svg><use href="#i-money"/></svg></span><div><small>Salário</small><b>R$ 5.124,76</b><em>+ benefícios</em></div></div>
-      <div class="ed-i rv d3"><span class="icn"><svg><use href="#i-target"/></svg></span><div><small>CNH</small><b>Categoria AB</b><em>comprovada na posse</em></div></div>
-      <div class="ed-i w2 rv"><span class="icn"><svg><use href="#i-cal"/></svg></span><div><small>Inscrições</small><b>28/09 a 18/11/2026</b><em>período encerrado</em></div></div>
-      <div class="ed-i hot w2 rv d1"><span class="icn"><svg><use href="#i-trophy"/></svg></span><div><small>Prova objetiva</small><b>31/01/2027</b><em>80 questões, 4 horas, turno da manhã</em></div></div>
+
+    <div class="ficha rv">
+      <div class="efh"><span class="dsl"><i></i>Ficha do concurso · GM São Gonçalo</span><span class="dss"><svg><use href="#i-check"/></svg>Edital publicado</span></div>
+      <div class="efgrid">
+        <div class="efc "><small><svg><use href="#i-shield"/></svg>Cargo</small><b>Guarda Municipal Nível II</b></div>
+        <div class="efc hot"><small><svg><use href="#i-users"/></svg>Vagas</small><b>100 imediatas + 500 CR</b><em>cadastro reserva</em></div>
+        <div class="efc "><small><svg><use href="#i-pen"/></svg>Banca</small><b>Instituto Selecon</b></div>
+        <div class="efc "><small><svg><use href="#i-list"/></svg>Escolaridade</small><b>Nível médio</b></div>
+        <div class="efc "><small><svg><use href="#i-check"/></svg>Idade</small><b>18 a 35 anos</b><em>completos até o fim das inscrições</em></div>
+        <div class="efc "><small><svg><use href="#i-trend"/></svg>Altura mínima</small><b>1,60 m (homens)</b><em>1,55 m (mulheres)</em></div>
+        <div class="efc hot"><small><svg><use href="#i-money"/></svg>Salário</small><b>R$ 5.124,76</b><em>+ benefícios</em></div>
+        <div class="efc "><small><svg><use href="#i-target"/></svg>CNH</small><b>Categoria AB</b><em>comprovada na posse</em></div>
+        <div class="efc w2"><small><svg><use href="#i-cal"/></svg>Inscrições</small><b>28/09 a 18/11/2026</b><em>período encerrado</em></div>
+        <div class="efc hot w2"><small><svg><use href="#i-trophy"/></svg>Prova objetiva</small><b>31/01/2027</b><em>80 questões, 4 horas, turno da manhã</em></div>
+      </div>
     </div>
 
     <div class="disc" id="disciplinas">
       <div class="disc-head">
-        <span class="eyebrow rv">// o que cai na prova</span>
-        <h2 class="rv d1">As disciplinas da <b class="g">GM de São Gonçalo</b></h2>
+        <span class="eyebrow pe rv">O que cai na prova</span>
+        <h2 class="gt rv d1">As disciplinas da <b class="g">GM de São Gonçalo</b></h2>
         <p class="lead rv d2">Tudo de acordo com o novo edital do Instituto Selecon: aulas objetivas, teoria direta ao ponto e questões no padrão da banca.</p>
       </div>
-      <div class="dgrid">
-        <div class="dsc rv" data-n="01"><div class="dt"><span class="dn">01</span><span class="de">📝</span></div><div><h3>Língua Portuguesa</h3><p>15 questões</p></div></div>
-        <div class="dsc rv d1" data-n="02"><div class="dt"><span class="dn">02</span><span class="de">⚖️</span></div><div><h3>Noções de Direito</h3><p>20 questões</p></div></div>
-        <div class="dsc rv d2" data-n="03"><div class="dt"><span class="dn">03</span><span class="de">📚</span></div><div><h3>Legislação Extravagante</h3><p>15 questões</p></div></div>
-        <div class="dsc rv d3" data-n="04"><div class="dt"><span class="dn">04</span><span class="de">💻</span></div><div><h3>Informática</h3><p>10 questões</p></div></div>
-      </div>
-      <div class="dred rv">
-        <div class="l"><span class="de">🛡️</span><div><h3>+ Conhecimentos Específicos</h3><p>A <b>legislação da Guarda Municipal de São Gonçalo</b> tem <b>20 questões</b> valendo 2 pontos cada: <b>40% da nota da prova</b>.</p></div></div>
-        <div class="fmt"><span><b>80</b> questões</span><span><b>100</b> pontos</span><span>📅 <b>31/01/2027</b></span></div>
+      <div class="dtable rv">
+        <div class="dr dth"><span class="dnm">Disciplina</span><span class="dq">Questões</span><span class="dp">Pontos</span><span class="dbar">Peso na nota</span></div>
+          <div class="dr "><span class="dnm">Língua Portuguesa</span><span class="dq">15</span><span class="dp">15</span><span class="dbar"><i style="--w:15%"></i><b>15%</b></span></div>
+          <div class="dr "><span class="dnm">Noções de Direito</span><span class="dq">20</span><span class="dp">20</span><span class="dbar"><i style="--w:20%"></i><b>20%</b></span></div>
+          <div class="dr "><span class="dnm">Legislação Extravagante</span><span class="dq">15</span><span class="dp">15</span><span class="dbar"><i style="--w:15%"></i><b>15%</b></span></div>
+          <div class="dr "><span class="dnm">Informática</span><span class="dq">10</span><span class="dp">10</span><span class="dbar"><i style="--w:10%"></i><b>10%</b></span></div>
+          <div class="dr hot"><span class="dnm">Conhecimentos Específicos<i>peso 2</i></span><span class="dq">20</span><span class="dp">40</span><span class="dbar"><i style="--w:40%"></i><b>40%</b></span></div>
+        <div class="dr dtf"><span class="dnm">Total</span><span class="dq">80</span><span class="dp">100</span><span class="dbar"><span class="dnote">A legislação da GM de São Gonçalo vale <b>40% da nota</b></span></span></div>
       </div>
       <div class="center" style="margin-top:40px"><div class="cta-row rv"><a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero estudar todas as matérias</a></div></div>
     </div>
@@ -1398,7 +1449,7 @@ const STEPS = [
   ["Encontros ao vivo","Encontros pelo Google Meet, exclusivos para alunos, para tirar todas as suas dúvidas até a prova."]
 ];
 
-(function(){var e=document.getElementById("cdProva");if(e)e.textContent=Math.max(0,Math.ceil((new Date(2027,0,24)-new Date())/864e5));})();
+(function(){var e=document.getElementById("cdProva");if(e)e.textContent=Math.max(0,Math.ceil((new Date(2027,0,31)-new Date())/864e5));})();
 const MARQ = ["SAIU O EDITAL!","100 VAGAS + 500 CR","PROVA EM 31/01/2027","BANCA SELECON","R$ 5.124,76 + BENEFÍCIOS","PORTE DE ARMA","GUARDA MUNICIPAL DE SÃO GONÇALO"];
 
 const TOASTS = [
